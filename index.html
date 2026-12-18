@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anteprima sito centro estetico</title>
+<title>Centro estetico · Milano</title>
 <meta name="claude:search" content="Anteprima navigabile del sito di un centro estetico in una sola pagina: home con cornice ovale, carta dei trattamenti con prezzi e durata, prenotazione online a passaggi con calendario, recensioni, contatti e pannello di gestione. Palette panna, beige, rosa cipria e oro con titoli in stile Bodoni. Simile al sito di un beauty salon o di una spa.">
 <meta name="theme-color" content="#F8F3EE">
 <script>(function (d) { if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return; d.documentElement.classList.add('motion'); setTimeout(function () { if (!window.__motionReady) d.documentElement.classList.remove('motion'); }, 3000); })(document);</script>
@@ -967,6 +967,15 @@ h1 em, h2 em, .hero-title em, .cta-title em { font-style: italic; font-weight: 4
 /* il logo resta fermo durante il passaggio tra le pagine (il nome di transizione sta sul logo,
    non sull'intestazione: lì impedirebbe la sfocatura del fondo) */
 .site-header .brand { view-transition-name: site-brand; }
+
+/* il menu a tutto schermo su telefono è "fixed" dentro l'intestazione: nessun antenato deve avere transform, filter o contain */
+.header-in, .site-header { transform: none !important; filter: none !important; }
+/* menu aperto: logo e pulsante di chiusura sempre chiari sul fondo scuro, anche in cima alla home */
+.nav-open .site-header, .nav-open.home .site-header:not(.scrolled) { color: var(--avorio); }
+.nav-open .site-header .brand .logo-mark text, .nav-open.home .site-header:not(.scrolled) .brand .logo-mark text { fill: var(--avorio); }
+.nav-open .site-header .logo-mark, .nav-open.home .site-header:not(.scrolled) .logo-mark { color: var(--oro-chiaro); }
+.nav-open .site-header::before, .nav-open .site-header:not(.scrolled)::before, .nav-open.home .site-header:not(.scrolled)::before { opacity: 0; }
+.nav-open .sample-note { display: none; } /* con il menu aperto l intestazione sale in cima e non copre le voci */
 
 /* Pannello di gestione: stessa identità del sito, impaginazione da strumento di lavoro. */
 body.admin { background: var(--panna); font-size: 1rem; }
@@ -2449,14 +2458,14 @@ body.admin { padding-bottom: 0; }
         <p class="b-svc">Pulizia del viso profonda</p>
         <p class="b-who">Giulia Esempio, <a href="tel:+390000000000">+39 000 000 0000</a><br><span class="muted">Note: Prima volta da voi</span></p>
       </div>
-      <div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="9983df41ff439d650dcb91146820b3b1"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="9983df41ff439d650dcb91146820b3b1"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Giulia%2C%20le%20confermiamo%20l%27appuntamento%20per%20Pulizia%20del%20viso%20profonda%20sabato%2019%20dicembre%20alle%2010%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="9983df41ff439d650dcb91146820b3b1"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div>    </li>
+      <div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="9536f0c22e70265caf4513268a37c115"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="9536f0c22e70265caf4513268a37c115"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Giulia%2C%20le%20confermiamo%20l%27appuntamento%20per%20Pulizia%20del%20viso%20profonda%20sabato%2019%20dicembre%20alle%2010%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="9536f0c22e70265caf4513268a37c115"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div>    </li>
         <li>
       <div class="b-info">
         <p class="b-when">lunedì 21 dicembre, 09:30–10:15</p>
         <p class="b-svc">Make-up giorno o evento</p>
         <p class="b-who">Elena Esempio, <a href="tel:+390000000000">+39 000 000 0000</a><br><span class="muted">Note: Matrimonio di un&#039;amica</span></p>
       </div>
-      <div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="9983df41ff439d650dcb91146820b3b1"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="9983df41ff439d650dcb91146820b3b1"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Elena%2C%20le%20confermiamo%20l%27appuntamento%20per%20Make-up%20giorno%20o%20evento%20luned%C3%AC%2021%20dicembre%20alle%2009%3A30.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="9983df41ff439d650dcb91146820b3b1"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div>    </li>
+      <div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="9536f0c22e70265caf4513268a37c115"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="9536f0c22e70265caf4513268a37c115"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Elena%2C%20le%20confermiamo%20l%27appuntamento%20per%20Make-up%20giorno%20o%20evento%20luned%C3%AC%2021%20dicembre%20alle%2009%3A30.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="9536f0c22e70265caf4513268a37c115"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div>    </li>
       </ul>
   </section>
 
@@ -2468,7 +2477,7 @@ body.admin { padding-bottom: 0; }
     <details class="card add-card">
   <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg> Nuovo appuntamento o orario bloccato</summary>
   <form method="post" class="form">
-    <input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="action" value="add">
+    <input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="action" value="add">
     <div class="form-row">
       <div class="field"><label for="a-svc">Trattamento</label>
         <select id="a-svc" name="service_id" class="js-svc-toggle">
@@ -2523,7 +2532,7 @@ body.admin { padding-bottom: 0; }
     <td data-l="Cliente">Giulia Esempio<br><span class="muted small">Note: Prima volta da voi</span></td>
     <td data-l="Contatti"><a href="tel:+390000000000">+39 000 000 0000</a><br><a href="mailto:cliente@esempio.it">cliente@esempio.it</a></td>
     <td data-l="Stato"><span class="badge st-wait">Da confermare</span></td>
-    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Giulia%2C%20le%20confermiamo%20l%27appuntamento%20per%20Pulizia%20del%20viso%20profonda%20sabato%2019%20dicembre%20alle%2010%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
+    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Giulia%2C%20le%20confermiamo%20l%27appuntamento%20per%20Pulizia%20del%20viso%20profonda%20sabato%2019%20dicembre%20alle%2010%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
   </tr>
     <tr>
     <td data-l="Quando"><strong>sabato 19 dicembre, 15:00–15:50</strong></td>
@@ -2531,7 +2540,7 @@ body.admin { padding-bottom: 0; }
     <td data-l="Cliente">Chiara Esempio</td>
     <td data-l="Contatti"><a href="tel:+390000000000">+39 000 000 0000</a><br><a href="mailto:cliente@esempio.it">cliente@esempio.it</a></td>
     <td data-l="Stato"><span class="badge st-ok">Confermata</span></td>
-    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Chiara%2C%20le%20confermiamo%20l%27appuntamento%20per%20Massaggio%20rilassante%20sabato%2019%20dicembre%20alle%2015%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
+    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Chiara%2C%20le%20confermiamo%20l%27appuntamento%20per%20Massaggio%20rilassante%20sabato%2019%20dicembre%20alle%2015%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
   </tr>
     <tr>
     <td data-l="Quando"><strong>lunedì 21 dicembre, 09:30–10:15</strong></td>
@@ -2539,7 +2548,7 @@ body.admin { padding-bottom: 0; }
     <td data-l="Cliente">Elena Esempio<br><span class="muted small">Note: Matrimonio di un&#039;amica</span></td>
     <td data-l="Contatti"><a href="tel:+390000000000">+39 000 000 0000</a><br><a href="mailto:cliente@esempio.it">cliente@esempio.it</a></td>
     <td data-l="Stato"><span class="badge st-wait">Da confermare</span></td>
-    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Elena%2C%20le%20confermiamo%20l%27appuntamento%20per%20Make-up%20giorno%20o%20evento%20luned%C3%AC%2021%20dicembre%20alle%2009%3A30.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
+    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Elena%2C%20le%20confermiamo%20l%27appuntamento%20per%20Make-up%20giorno%20o%20evento%20luned%C3%AC%2021%20dicembre%20alle%2009%3A30.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
   </tr>
     <tr>
     <td data-l="Quando"><strong>lunedì 21 dicembre, 11:00–12:00</strong><br><span class="muted small">inserito dal centro</span></td>
@@ -2547,7 +2556,7 @@ body.admin { padding-bottom: 0; }
     <td data-l="Cliente">Sara Esempio</td>
     <td data-l="Contatti"><a href="tel:+390000000000">+39 000 000 0000</a><br><a href="mailto:cliente@esempio.it">cliente@esempio.it</a></td>
     <td data-l="Stato"><span class="badge st-ok">Confermata</span></td>
-    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Sara%2C%20le%20confermiamo%20l%27appuntamento%20per%20Manicure%20semipermanente%20luned%C3%AC%2021%20dicembre%20alle%2011%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
+    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Sara%2C%20le%20confermiamo%20l%27appuntamento%20per%20Manicure%20semipermanente%20luned%C3%AC%2021%20dicembre%20alle%2011%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
   </tr>
     <tr>
     <td data-l="Quando"><strong>martedì 22 dicembre, 17:00–18:00</strong></td>
@@ -2555,7 +2564,7 @@ body.admin { padding-bottom: 0; }
     <td data-l="Cliente">Marta Esempio</td>
     <td data-l="Contatti"><a href="tel:+390000000000">+39 000 000 0000</a><br><a href="mailto:cliente@esempio.it">cliente@esempio.it</a></td>
     <td data-l="Stato"><span class="badge st-ok">Confermata</span></td>
-    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="5"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="5"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Marta%2C%20le%20confermiamo%20l%27appuntamento%20per%20Pedicure%20spa%20marted%C3%AC%2022%20dicembre%20alle%2017%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="5"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
+    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="5"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="5"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Marta%2C%20le%20confermiamo%20l%27appuntamento%20per%20Pedicure%20spa%20marted%C3%AC%2022%20dicembre%20alle%2017%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="5"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
   </tr>
     <tr>
     <td data-l="Quando"><strong>giovedì 24 dicembre, 14:30–15:45</strong></td>
@@ -2563,7 +2572,7 @@ body.admin { padding-bottom: 0; }
     <td data-l="Cliente">Paola Esempio</td>
     <td data-l="Contatti"><a href="tel:+390000000000">+39 000 000 0000</a><br><a href="mailto:cliente@esempio.it">cliente@esempio.it</a></td>
     <td data-l="Stato"><span class="badge st-ok">Confermata</span></td>
-    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="6"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="6"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Paola%2C%20le%20confermiamo%20l%27appuntamento%20per%20Trattamento%20anti-et%C3%A0%20gioved%C3%AC%2024%20dicembre%20alle%2014%3A30.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="14f3c816064e64a2c0ed11eabc73eb6d"><input type="hidden" name="id" value="6"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
+    <td data-l="Azioni"><div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="6"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="6"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Paola%2C%20le%20confermiamo%20l%27appuntamento%20per%20Trattamento%20anti-et%C3%A0%20gioved%C3%AC%2024%20dicembre%20alle%2014%3A30.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="a9f2d3ec0bb8e86c74b05d5d17eaba69"><input type="hidden" name="id" value="6"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div></td>
   </tr>
     </tbody>
 </table>
@@ -2751,14 +2760,14 @@ body.admin { padding-bottom: 0; }
         <p class="b-svc">Pulizia del viso profonda</p>
         <p class="b-who">Giulia Esempio, <a href="tel:+390000000000">+39 000 000 0000</a><br><span class="muted">Note: Prima volta da voi</span></p>
       </div>
-      <div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="1f3bc152fe238ecceabe8db9b24dada0"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="1f3bc152fe238ecceabe8db9b24dada0"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Giulia%2C%20le%20confermiamo%20l%27appuntamento%20per%20Pulizia%20del%20viso%20profonda%20sabato%2019%20dicembre%20alle%2010%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="1f3bc152fe238ecceabe8db9b24dada0"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div>    </li>
+      <div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="0f5c0529f61276624f98acb8be5aa39b"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-primary" name="booking_action" value="confermata">Conferma</button></form><form method="post"><input type="hidden" name="csrf" value="0f5c0529f61276624f98acb8be5aa39b"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Giulia%2C%20le%20confermiamo%20l%27appuntamento%20per%20Pulizia%20del%20viso%20profonda%20sabato%2019%20dicembre%20alle%2010%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="0f5c0529f61276624f98acb8be5aa39b"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div>    </li>
         <li class="">
       <div class="b-info">
         <p class="b-when">15:00–15:50 <span class="badge st-ok">Confermata</span></p>
         <p class="b-svc">Massaggio rilassante</p>
         <p class="b-who">Chiara Esempio, <a href="tel:+390000000000">+39 000 000 0000</a></p>
       </div>
-      <div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="1f3bc152fe238ecceabe8db9b24dada0"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="1f3bc152fe238ecceabe8db9b24dada0"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Chiara%2C%20le%20confermiamo%20l%27appuntamento%20per%20Massaggio%20rilassante%20sabato%2019%20dicembre%20alle%2015%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="1f3bc152fe238ecceabe8db9b24dada0"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div>    </li>
+      <div class="row-actions"><form method="post"><input type="hidden" name="csrf" value="0f5c0529f61276624f98acb8be5aa39b"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="booking_action" value="completata">Completata</button></form><form method="post"><input type="hidden" name="csrf" value="0f5c0529f61276624f98acb8be5aa39b"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="booking_action" value="annullata">Annulla</button></form><a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Chiara%2C%20le%20confermiamo%20l%27appuntamento%20per%20Massaggio%20rilassante%20sabato%2019%20dicembre%20alle%2015%3A00.%20A%20presto%2C%20Nome%20del%20Centro." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a><form method="post" data-confirm="Eliminare definitivamente questo appuntamento?"><input type="hidden" name="csrf" value="0f5c0529f61276624f98acb8be5aa39b"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-ghost" name="booking_action" value="delete">Elimina</button></form></div>    </li>
       </ul>
     <p><a class="btn btn-sm btn-outline" href="#admin-prenotazioni"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Aggiungi un appuntamento</a></p>
 </section></div><div class="view" data-view="admin-trattamenti" hidden>
@@ -2770,7 +2779,7 @@ body.admin { padding-bottom: 0; }
 <p class="muted">Modifica qui prezzi e durate di tutti i trattamenti, poi premi "Salva modifiche". Lascia il prezzo vuoto se non vuoi mostrarlo: sul sito comparirà "€ XX". Per nome, descrizione e foto usa "Modifica".</p>
 
 <form method="post" class="quick-form">
-  <input type="hidden" name="csrf" value="bc8348ff7d80d9a2d5c11fb40e2706f3"><input type="hidden" name="action" value="quick">
+  <input type="hidden" name="csrf" value="c53b7ca327c1439b54dde132302937d4"><input type="hidden" name="action" value="quick">
     <section class="card cat-card">
     <header class="cat-card-head">
       <h2>Trattamenti viso <span class="muted small">4</span></h2>
@@ -3095,7 +3104,7 @@ body.admin { padding-bottom: 0; }
 </form></div><div class="view" data-view="admin-orari" hidden>
     <h1>Orari e disponibilità</h1>
     <form class="card form" method="post">
-  <input type="hidden" name="csrf" value="69d92d1a2f43d178bc8a6545bb771905"><input type="hidden" name="action" value="hours">
+  <input type="hidden" name="csrf" value="edcb0fdfa4edd89f2e3552d585ed54b1"><input type="hidden" name="action" value="hours">
   <h2>Orari di apertura</h2>
   <p class="muted">Gli orari compaiono sul sito e determinano gli orari prenotabili. La seconda fascia (pomeriggio) è facoltativa.</p>
   <div class="hours-grid">
@@ -3147,7 +3156,7 @@ body.admin { padding-bottom: 0; }
 </form>
 
 <form class="card form" method="post">
-  <input type="hidden" name="csrf" value="69d92d1a2f43d178bc8a6545bb771905"><input type="hidden" name="action" value="booking">
+  <input type="hidden" name="csrf" value="edcb0fdfa4edd89f2e3552d585ed54b1"><input type="hidden" name="action" value="booking">
   <h2>Prenotazioni online</h2>
   <label class="check"><input type="checkbox" name="booking_enabled" value="1" checked> <span>Accetta prenotazioni dal sito (se la togli, la pagina Prenota mostra telefono e WhatsApp)</span></label>
   <div class="form-row form-row-4">
@@ -3165,7 +3174,7 @@ body.admin { padding-bottom: 0; }
   <h2>Ferie e chiusure straordinarie</h2>
   <p class="muted">Nei giorni indicati il sito non propone orari prenotabili e il calendario li mostra come chiusi.</p>
   <form class="form closure-form" method="post">
-    <input type="hidden" name="csrf" value="69d92d1a2f43d178bc8a6545bb771905"><input type="hidden" name="action" value="add_closure">
+    <input type="hidden" name="csrf" value="edcb0fdfa4edd89f2e3552d585ed54b1"><input type="hidden" name="action" value="add_closure">
     <div class="form-row form-row-4">
       <div class="field"><label for="cl-from">Dal</label><input type="date" id="cl-from" name="date_from" required></div>
       <div class="field"><label for="cl-to">Al <span class="opt">(compreso)</span></label><input type="date" id="cl-to" name="date_to"></div>
@@ -3180,7 +3189,7 @@ body.admin { padding-bottom: 0; }
 </nav>
 
 <form class="card form" method="post" id="info">
-  <input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="info">
+  <input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="info">
   <h2>Informazioni del centro</h2>
   <div class="form-grid">
         <div class="field"><label for="i-center_name">Nome del centro</label><input type="text" id="i-center_name" name="center_name" maxlength="80" value="Nome del Centro"></div>
@@ -3201,7 +3210,7 @@ body.admin { padding-bottom: 0; }
 </form>
 
 <form class="card form" method="post" id="texts">
-  <input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="texts">
+  <input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="texts">
   <h2>Testi del sito</h2>
     <div class="field"><label for="t-hero_title">Frase principale della home (metti tra *asterischi* le parole in corsivo)</label>
     <input type="text" id="t-hero_title" name="hero_title" maxlength="120" value="La bellezza ha bisogno di *tempo*. Qui lo trovi.">  </div>
@@ -3256,7 +3265,7 @@ Lavoriamo con calma, un appuntamento alla volta, in un ambiente riservato e acco
 
 
 <form class="card form" method="post" enctype="multipart/form-data" id="story">
-  <input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="story">
+  <input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="story">
   <h2>Estetista, percorso e marchi</h2>
   <h3>Chi si prende cura di te</h3>
   <label class="check"><input type="checkbox" name="team_show" value="1" checked> <span>Mostra in home la presentazione dell'estetista</span></label>
@@ -3312,7 +3321,7 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
 </form>
 
 <form class="card form" method="post" enctype="multipart/form-data" id="images">
-  <input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="images">
+  <input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="images">
   <h2>Foto principali</h2>
   <p class="muted">Per un risultato migliore usa foto orizzontali o verticali di almeno 1600 pixel di lato. Le foto troppo grandi vengono ridotte automaticamente.</p>
   <div class="form-row">
@@ -3347,7 +3356,7 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
 <section class="card" id="gallery">
   <h2>Galleria fotografica</h2>
   <form class="form gallery-add" method="post" enctype="multipart/form-data">
-    <input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_add">
+    <input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_add">
     <div class="form-row">
       <div class="field"><label for="g-files">Aggiungi foto (puoi sceglierne più di una)</label><input type="file" id="g-files" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></div>
       <div class="field"><label for="g-cap">Didascalia <span class="opt">(facoltativa)</span></label><input type="text" id="g-cap" name="caption" maxlength="120"></div>
@@ -3356,7 +3365,7 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
   </form>
 
     <form method="post" class="gallery-edit">
-    <input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_update">
+    <input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_update">
     <ul class="g-admin">
             <li>
         <div class="ph g-thumb"><img src="https://images.pexels.com/photos/6186752/pexels-photo-6186752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" srcset="https://images.pexels.com/photos/6186752/pexels-photo-6186752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400 400w" sizes="200px" alt="" loading="lazy" decoding="async"></div>
@@ -3417,25 +3426,25 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
           </ul>
     <p class="form-actions"><button class="btn btn-primary" type="submit">Salva didascalie e ordine</button></p>
   </form>
-    <form id="del-1" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="1"></form>
-    <form id="del-2" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="2"></form>
-    <form id="del-3" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="3"></form>
-    <form id="del-4" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="4"></form>
-    <form id="del-5" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="5"></form>
-    <form id="del-6" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="6"></form>
-    <form id="del-7" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="7"></form>
-    <form id="del-8" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="8"></form>
-    <form method="post" data-confirm="Rimuovere tutte le foto di esempio dalla galleria?"><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="gallery_delete_samples"><button class="btn btn-sm btn-ghost" type="submit">Rimuovi tutte le foto di esempio</button></form>
+    <form id="del-1" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="1"></form>
+    <form id="del-2" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="2"></form>
+    <form id="del-3" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="3"></form>
+    <form id="del-4" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="4"></form>
+    <form id="del-5" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="5"></form>
+    <form id="del-6" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="6"></form>
+    <form id="del-7" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="7"></form>
+    <form id="del-8" method="post" data-confirm="Rimuovere questa foto dalla galleria?" hidden><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete"><input type="hidden" name="id" value="8"></form>
+    <form method="post" data-confirm="Rimuovere tutte le foto di esempio dalla galleria?"><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="gallery_delete_samples"><button class="btn btn-sm btn-ghost" type="submit">Rimuovi tutte le foto di esempio</button></form>
   </section>
 
 <section class="card">
   <h2>Copia le foto di esempio sul tuo server</h2>
   <p class="muted">Alcune foto sono ancora caricate da Pexels, un archivio di foto gratuite. Con questo pulsante il sito le scarica e le salva nel tuo spazio: le pagine diventano indipendenti e più veloci. L'operazione può richiedere un minuto.</p>
-  <form method="post"><input type="hidden" name="csrf" value="5eedc8ca73691a90b520de410d55bf97"><input type="hidden" name="action" value="localize"><button class="btn btn-outline" type="submit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Copia le foto sul server</button></form>
+  <form method="post"><input type="hidden" name="csrf" value="a8d2a8fb00ec488e1adfd9dfc4b2abec"><input type="hidden" name="action" value="localize"><button class="btn btn-outline" type="submit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Copia le foto sul server</button></form>
 </section></div><div class="view" data-view="admin-recensioni" hidden>
     <h1>Recensioni</h1>
     <p class="muted">Le recensioni inviate dal sito restano nascoste finché non le pubblichi. Pubblica solo recensioni autentiche di clienti reali.</p>
-<form method="post" data-confirm="Eliminare tutte le recensioni di esempio?"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="action" value="elimina_esempi"><button class="btn btn-sm btn-outline" type="submit">Elimina le recensioni di esempio</button></form>
+<form method="post" data-confirm="Eliminare tutte le recensioni di esempio?"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="action" value="elimina_esempi"><button class="btn btn-sm btn-outline" type="submit">Elimina le recensioni di esempio</button></form>
 
 <ul class="rlist">
     <li class="card">
@@ -3443,8 +3452,8 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
     <p class="r-text">Recensione di esempio in attesa di approvazione: le nuove recensioni arrivano qui prima di essere pubblicate.</p>
     <p class="muted small">Nome cliente, Pedicure spa. Ricevuta il 18 dicembre 2026</p>
     <div class="row-actions">
-            <form method="post"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-primary" name="action" value="pubblica">Pubblica</button></form>
-            <form method="post" data-confirm="Eliminare questa recensione?"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
+            <form method="post"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-primary" name="action" value="pubblica">Pubblica</button></form>
+            <form method="post" data-confirm="Eliminare questa recensione?"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="id" value="4"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
           </div>
   </li>
     <li class="card">
@@ -3452,8 +3461,8 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
     <p class="r-text">Recensione di esempio. Qui comparirà il racconto di una cliente sulla sua esperienza al centro.</p>
     <p class="muted small">Nome cliente, Trattamento viso. Ricevuta il 18 dicembre 2026</p>
     <div class="row-actions">
-            <form method="post"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-outline" name="action" value="nascondi">Nascondi</button></form>
-            <form method="post" data-confirm="Eliminare questa recensione?"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
+            <form method="post"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-outline" name="action" value="nascondi">Nascondi</button></form>
+            <form method="post" data-confirm="Eliminare questa recensione?"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
           </div>
   </li>
     <li class="card">
@@ -3461,8 +3470,8 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
     <p class="r-text">Recensione di esempio. Le recensioni lasciate dal sito compaiono qui dopo la tua approvazione nel pannello.</p>
     <p class="muted small">Nome cliente, Massaggio. Ricevuta il 18 dicembre 2026</p>
     <div class="row-actions">
-            <form method="post"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="action" value="nascondi">Nascondi</button></form>
-            <form method="post" data-confirm="Eliminare questa recensione?"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
+            <form method="post"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-outline" name="action" value="nascondi">Nascondi</button></form>
+            <form method="post" data-confirm="Eliminare questa recensione?"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="id" value="2"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
           </div>
   </li>
     <li class="card">
@@ -3470,8 +3479,8 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
     <p class="r-text">Recensione di esempio. Puoi eliminare questo testo dal pannello, nella sezione Recensioni.</p>
     <p class="muted small">Nome cliente, Manicure. Ricevuta il 18 dicembre 2026</p>
     <div class="row-actions">
-            <form method="post"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-outline" name="action" value="nascondi">Nascondi</button></form>
-            <form method="post" data-confirm="Eliminare questa recensione?"><input type="hidden" name="csrf" value="bbfa8140742a7665dd59bd867189b4da"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
+            <form method="post"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-outline" name="action" value="nascondi">Nascondi</button></form>
+            <form method="post" data-confirm="Eliminare questa recensione?"><input type="hidden" name="csrf" value="96c21c3be89b04d513339cd720cb2df1"><input type="hidden" name="id" value="3"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
           </div>
   </li>
   </ul></div><div class="view" data-view="admin-messaggi" hidden>
@@ -3479,20 +3488,20 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
     <p class="muted">Le richieste inviate dal modulo "Richiedi informazioni". Rispondi con un clic via email, telefono o WhatsApp.</p>
 <ul class="rlist">
     <li class="card">
-    <div class="r-top"><strong>Federica Esempio</strong> <span class="badge st-wait">Nuovo</span> <span class="muted small">18 dicembre 2026, 11:35</span></div>
+    <div class="r-top"><strong>Federica Esempio</strong> <span class="badge st-wait">Nuovo</span> <span class="muted small">18 dicembre 2026, 11:47</span></div>
     <p class="r-text">Messaggio di esempio: vorrei sapere se la laminazione ciglia si può fare anche il sabato.</p>
     <div class="row-actions">
       <a class="btn btn-sm btn-primary" href="mailto:cliente@esempio.it?subject=Risposta%20da%20Nome%20del%20Centro"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>Rispondi via email</a>
             <a class="btn btn-sm btn-outline" href="tel:+390000000000"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 4h3.3l1.6 4-2.1 1.4a11 11 0 0 0 6.6 6.6l1.4-2.1 4 1.6v3.3a1.6 1.6 0 0 1-1.7 1.6A16.4 16.4 0 0 1 3.6 5.7 1.6 1.6 0 0 1 5.2 4z"/></svg>+39 000 000 0000</a>
       <a class="btn btn-sm btn-outline" href="https://wa.me/390000000000?text=Buongiorno%20Federica%20Esempio%2C%20grazie%20per%20averci%20scritto." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 11.7a7.9 7.9 0 0 1-11.7 6.9L4.2 20l1.4-3.7a7.9 7.9 0 1 1 14.2-4.6z"/><path d="M9 8.3c.3-.4.6-.4.9-.4h.4c.2 0 .3.1.4.3l.8 1.8-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.8.8c.2.1.3.2.3.4v.4c0 .3 0 .6-.4.9-.7.5-2 .6-3.6-.3a8 8 0 0 1-3.3-3.3c-.9-1.6-.8-2.9-.3-3.6z"/></svg>WhatsApp</a>
-            <form method="post"><input type="hidden" name="csrf" value="8be36b9fcd2c2bce8e6c15e29349df54"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="action" value="letto">Segna come letto</button></form>
-      <form method="post" data-confirm="Eliminare questo messaggio?"><input type="hidden" name="csrf" value="8be36b9fcd2c2bce8e6c15e29349df54"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
+            <form method="post"><input type="hidden" name="csrf" value="ee4f5cf1918a987b4697368d42b4eddf"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="action" value="letto">Segna come letto</button></form>
+      <form method="post" data-confirm="Eliminare questo messaggio?"><input type="hidden" name="csrf" value="ee4f5cf1918a987b4697368d42b4eddf"><input type="hidden" name="id" value="1"><button class="btn btn-sm btn-ghost" name="action" value="elimina">Elimina</button></form>
     </div>
   </li>
   </ul></div><div class="view" data-view="admin-account" hidden>
     <h1>Account e backup</h1>
     <form class="card form narrow" method="post">
-  <input type="hidden" name="csrf" value="2388d1c8a233285150fe6bbac3289e73"><input type="hidden" name="action" value="password">
+  <input type="hidden" name="csrf" value="5779a5e4ae90f13530454f8f1a9e6677"><input type="hidden" name="action" value="password">
   <h2>Cambia password</h2>
   <div class="field"><label for="p-cur">Password attuale</label><input type="password" id="p-cur" name="current" required autocomplete="current-password"></div>
   <div class="field"><label for="p-new">Nuova password <span class="opt">(almeno 10 caratteri)</span></label><input type="password" id="p-new" name="new" required minlength="10" autocomplete="new-password"></div>
@@ -3514,7 +3523,7 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
 </section></div></main></div></div><div id="login" hidden><main class="login-box"><div class="view" data-view="admin-login" hidden>
   <a class="brand" href="#home"><svg class="logo-mark" viewBox="0 0 40 52" aria-hidden="true" focusable="false"><ellipse cx="20" cy="26" rx="18.5" ry="24.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="20" cy="26" rx="15.5" ry="21.5" fill="none" stroke="currentColor" stroke-width=".5"/><text x="20" y="34" text-anchor="middle">N</text></svg><span class="brand-text"><span class="brand-name">Nome del Centro</span><span class="brand-type">Pannello di gestione</span></span></a>
   <form class="form form-card" method="post" >
-    <input type="hidden" name="csrf" value="f4d6f714506ac7babd28960b88f0df08">          <h1>Primo accesso</h1>
+    <input type="hidden" name="csrf" value="06a56f1182d316790706dddb3ab21d5b">          <h1>Primo accesso</h1>
       <p class="muted">Crea la password del pannello. Ti serve la chiave di installazione, scritta nel file <code>includes/config.php</code> alla voce <code>SETUP_KEY</code>.</p>
       <div class="field"><label for="sk">Chiave di installazione</label><input type="text" id="sk" name="setup_key" required autocomplete="off" spellcheck="false"></div>
       <div class="field"><label for="pw">Nuova password <span class="opt">(almeno 10 caratteri)</span></label><input type="password" id="pw" name="password" required minlength="10" autocomplete="new-password"></div>
@@ -4350,11 +4359,15 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
     views.forEach((x) => { x.hidden = x !== v; });
     const grp = name === 'admin-login' ? 'login' : name.startsWith('admin-') ? 'adm' : 'pub';
     Object.entries(groups).forEach(([k, el]) => { el.hidden = k !== grp; });
-    document.body.className = grp === 'login' ? 'admin login-page' : grp === 'adm' ? 'admin' : name === 'prenota' ? 'no-actionbar' : name === 'home' ? 'home' : '';
+    // cambio pagina: chiude il menu mobile e aggiorna solo le classi di pagina (le altre restano)
+    document.body.classList.remove('admin', 'login-page', 'no-actionbar', 'home', 'nav-open');
+    document.querySelector('.nav-toggle')?.setAttribute('aria-expanded', 'false');
+    const cls = grp === 'login' ? ['admin', 'login-page'] : grp === 'adm' ? ['admin'] : name === 'prenota' ? ['no-actionbar'] : name === 'home' ? ['home'] : [];
+    if (cls.length) document.body.classList.add(...cls);
     document.querySelectorAll('.main-nav a, .adm-nav a').forEach((a) => {
       if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = (titles[name] || 'Pannello di gestione') + ' | Anteprima sito centro estetico';
+    document.title = (titles[name] || 'Pannello di gestione') + ' | Centro estetico';
     // ogni cambio di pagina riparte dall'alto, subito e senza scorrimento animato
     // (lo scorrimento morbido del sito veniva interrotto dal cambio di vista e lasciava la pagina a metà)
     const el = target && document.getElementById(target);
@@ -4446,7 +4459,7 @@ Questo testo è un segnaposto: modificalo dal pannello, nella sezione Testi, con
         const round = 'round 999px 999px 3px 3px';
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
         tl.fromTo(media, { clipPath: `inset(100% 0% 0% 0% ${round})` }, { clipPath: `inset(0% 0% 0% 0% ${round})`, duration: 1.8, ease: 'expo.inOut' }, .15)
-          .from('.header-in', { autoAlpha: 0, y: -12, duration: 1.1 }, .1)
+          .from('.header-in', { autoAlpha: 0, duration: 1.1, clearProps: 'opacity,visibility' }, .1) // solo dissolvenza: uno spostamento lascerebbe un transform che chiude il menu mobile dentro l'intestazione
           .from(split.words, { yPercent: 110, duration: 1.3, stagger: .07 }, .55)
           .fromTo('.hero [data-hero-item]:not(.hero-oval)', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: .12 }, 1.15)
           .set(media, { clipPath: 'none' });
